@@ -311,6 +311,31 @@
     .timeline-link--dwave .timeline-role {
       color: #cbd5e1;
     }
+    .subsection-label {
+      margin: -.55rem 0 .65rem;
+      color: var(--muted);
+      font-size: .78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+    .subsection-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .55rem;
+      margin-bottom: 1.25rem;
+    }
+    .subsection-links a {
+      padding: .38rem .72rem;
+      background: var(--accent-soft);
+      border-radius: 999px;
+      color: var(--ink);
+      font-size: .88rem;
+      text-decoration: none;
+    }
+    .subsection-links a:hover {
+      color: var(--accent);
+    }
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) .timeline-link--qci img,
       :root:not([data-theme="light"]) .timeline-link--berkeley img {
@@ -440,9 +465,6 @@
       <a href="#publications">Publications</a>
       <a href="#research">Research</a>
       <a href="#experience">Experience</a>
-      <a href="phd-work.html">PhD work</a>
-      <a href="postdoc-work.html">Postdoc work</a>
-      <a href="industry-work.html">Industry software</a>
       <a href="#skills">Skills</a>
     </nav>
   </div>
@@ -597,6 +619,12 @@
 
       <section id="experience">
         <h2>Experience</h2>
+        <p class="subsection-label">Detailed work</p>
+        <div class="subsection-links" aria-label="Detailed work by career phase">
+          <a href="phd-work.html">PhD work</a>
+          <a href="postdoc-work.html">Postdoc work</a>
+          <a href="industry-work.html">Industry software</a>
+        </div>
         <div class="card-grid">
           <article class="card"><h3>D-Wave · Senior Quantum Software Engineer</h3><div class="when">2026–present</div><p>Calibration bootstrapping, experiment tests, configurable validation.</p></article>
           <article class="card"><h3>Quantum Circuits · Quantum Software Engineer</h3><div class="when">2024–2026</div><p>Randomized benchmarking experiments + pytest coverage in a daily-use codebase.</p></article>
