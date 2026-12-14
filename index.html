@@ -264,28 +264,35 @@
       text-align: right;
     }
     .timeline-link {
-      height: 8.25rem;
+      height: 6.5rem;
       padding: .9rem 1rem;
-      display: block;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 1.25rem;
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: .65rem;
       color: var(--ink);
       text-decoration: none;
-      text-align: center;
+      text-align: left;
     }
     .timeline-link img {
       display: block;
-      width: 70%;
+      width: 90%;
       height: auto;
       max-width: none;
       max-height: 3.25rem;
-      margin: 0 auto .75rem;
+      margin: auto;
       object-fit: contain;
     }
     .timeline-link--dwave {
       background: #0f172a;
       color: #fff;
+    }
+    .timeline-details {
+      display: block;
+      min-width: 0;
     }
     .timeline-name {
       display: block;
@@ -484,35 +491,35 @@
             <time class="timeline-year" datetime="2026">2026–present</time>
             <a class="timeline-link timeline-link--dwave" href="https://www.dwavequantum.com/" target="_blank" rel="noopener noreferrer" title="D-Wave">
               <img src="assets/d-wave-logo.png" alt="" width="660" height="86" aria-hidden="true">
-              <span><span class="timeline-name">D-Wave</span><span class="timeline-role">Senior Quantum Software Engineer</span></span>
+              <span class="timeline-details"><span class="timeline-name">D-Wave</span><span class="timeline-role">Senior Quantum Software Engineer</span></span>
             </a>
           </li>
           <li class="timeline-item">
             <time class="timeline-year" datetime="2024">2024–2026</time>
             <a class="timeline-link timeline-link--qci" href="https://quantumcircuits.com/" target="_blank" rel="noopener noreferrer" title="Quantum Circuits">
               <img src="assets/quantum-circuits-logo.png" alt="" width="1200" height="711" aria-hidden="true">
-              <span><span class="timeline-name">Quantum Circuits</span><span class="timeline-role">Quantum Software Engineer</span></span>
+              <span class="timeline-details"><span class="timeline-name">Quantum Circuits</span><span class="timeline-role">Quantum Software Engineer</span></span>
             </a>
           </li>
           <li class="timeline-item">
             <time class="timeline-year" datetime="2023">2023–2024</time>
             <a class="timeline-link timeline-link--berkeley" href="https://www.lbl.gov/" target="_blank" rel="noopener noreferrer" title="Lawrence Berkeley National Laboratory">
               <img src="assets/berkeley-lab-logo.svg" alt="" width="366" height="79" aria-hidden="true">
-              <span><span class="timeline-name">Berkeley Lab</span><span class="timeline-role">Postdoctoral Scholar</span></span>
+              <span class="timeline-details"><span class="timeline-name">Berkeley Lab</span><span class="timeline-role">Postdoctoral Scholar</span></span>
             </a>
           </li>
           <li class="timeline-item">
             <time class="timeline-year" datetime="2015">2015–2022</time>
             <a class="timeline-link timeline-link--iu" href="https://bloomington.iu.edu/" target="_blank" rel="noopener noreferrer" title="Indiana University">
               <img src="assets/indiana-university-logo.svg" alt="" width="129" height="150" aria-hidden="true">
-              <span><span class="timeline-name">Indiana University</span><span class="timeline-role">PhD · Physical Chemistry</span></span>
+              <span class="timeline-details"><span class="timeline-name">Indiana University</span><span class="timeline-role">PhD · Physical Chemistry</span></span>
             </a>
           </li>
           <li class="timeline-item">
             <time class="timeline-year" datetime="2010">2010–2015</time>
             <a class="timeline-link timeline-link--iitb" href="https://www.iitb.ac.in/" target="_blank" rel="noopener noreferrer" title="IIT Bombay">
               <img src="assets/iit-bombay-logo.svg" alt="" width="475" height="463" aria-hidden="true">
-              <span><span class="timeline-name">IIT Bombay</span><span class="timeline-role">Bachelor’s + Master’s · Chemistry</span></span>
+              <span class="timeline-details"><span class="timeline-name">IIT Bombay</span><span class="timeline-role">Bachelor’s + Master’s · Chemistry</span></span>
             </a>
           </li>
         </ol>
