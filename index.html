@@ -219,68 +219,112 @@
       text-transform: uppercase;
       letter-spacing: .09em;
     }
-    .org-strip {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
-      gap: .65rem;
+    .career-timeline {
+      position: relative;
       margin-bottom: 1.65rem;
+      padding: 0;
+      list-style: none;
     }
-    .org-logo {
-      min-height: 6.5rem;
-      padding: .9rem .65rem;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: .4rem;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: .65rem;
+    .career-timeline::before {
+      content: "";
+      position: absolute;
+      left: 5.1rem;
+      top: .8rem;
+      bottom: .8rem;
+      width: 2px;
+      background: var(--line);
+    }
+    .timeline-item {
+      position: relative;
+      display: grid;
+      grid-template-columns: 4.5rem 1fr;
+      gap: 1.25rem;
+      margin-bottom: .75rem;
+    }
+    .timeline-item:last-child { margin-bottom: 0; }
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: 4.78rem;
+      top: 1.75rem;
+      width: .65rem;
+      height: .65rem;
+      background: var(--accent);
+      border: 2px solid var(--bg);
+      border-radius: 50%;
+      box-shadow: 0 0 0 2px var(--accent);
+      z-index: 1;
+    }
+    .timeline-year {
+      padding-top: 1.55rem;
       color: var(--muted);
       font-size: .78rem;
       font-weight: 700;
-      line-height: 1.15;
-      text-align: center;
+      line-height: 1.25;
+      text-align: right;
+    }
+    .timeline-link {
+      min-height: 6.5rem;
+      padding: .9rem 1rem;
+      display: grid;
+      grid-template-columns: 8.5rem 1fr;
+      align-items: center;
+      gap: 1.25rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: .65rem;
+      color: var(--ink);
       text-decoration: none;
     }
-    .org-logo img {
+    .timeline-link img {
       width: 100%;
-      max-width: 9rem;
+      max-width: 8.5rem;
       height: 3.5rem;
       object-fit: contain;
     }
-    .org-logo--dwave {
+    .timeline-link--dwave {
       background: #0f172a;
       color: #fff;
     }
-    .org-logo--dwave img {
-      max-width: 11.5rem;
-    }
-    .org-logo--iu img {
+    .timeline-link--dwave img { max-width: 11.5rem; }
+    .timeline-link--iu img {
       width: 3.5rem;
+      margin: auto;
     }
-    .org-logo--iitb img {
+    .timeline-link--iitb img {
       width: 3.5rem;
+      margin: auto;
     }
-    .org-logo--qci img {
-      max-width: 9rem;
+    .timeline-link--qci img { max-width: 9rem; }
+    .timeline-link--berkeley img { max-width: 11.5rem; }
+    .timeline-name {
+      display: block;
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.25;
     }
-    .org-logo--berkeley img {
-      max-width: 11.5rem;
+    .timeline-role {
+      display: block;
+      margin-top: .2rem;
+      color: var(--muted);
+      font-size: .86rem;
+      line-height: 1.35;
+    }
+    .timeline-link--dwave .timeline-role {
+      color: #cbd5e1;
     }
     @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) .org-logo--qci img,
-      :root:not([data-theme="light"]) .org-logo--berkeley img {
+      :root:not([data-theme="light"]) .timeline-link--qci img,
+      :root:not([data-theme="light"]) .timeline-link--berkeley img {
         filter: invert(1);
       }
     }
-    :root[data-theme="dark"] .org-logo--qci img,
-    :root[data-theme="dark"] .org-logo--berkeley img {
+    :root[data-theme="dark"] .timeline-link--qci img,
+    :root[data-theme="dark"] .timeline-link--berkeley img {
       filter: invert(1);
     }
-    .org-logo:hover {
+    .timeline-link:hover {
       border-color: var(--accent);
-      color: var(--ink);
       transform: translateY(-2px);
       transition: transform .18s ease, border-color .18s ease;
     }
@@ -361,7 +405,20 @@
       h1 { font-size: 2.35rem; }
       .news { grid-template-columns: 5.5rem 1fr; gap: .55rem .8rem; }
       .card-grid, .skills-grid { grid-template-columns: 1fr; }
-      .org-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .career-timeline::before { left: 4.35rem; }
+      .timeline-item {
+        grid-template-columns: 3.75rem 1fr;
+        gap: .85rem;
+      }
+      .timeline-item::before { left: 4.13rem; }
+      .timeline-year { font-size: .72rem; }
+      .timeline-link {
+        grid-template-columns: 5.25rem 1fr;
+        gap: .75rem;
+        padding: .75rem;
+      }
+      .timeline-link img { height: 3.25rem; }
+      .timeline-name { font-size: .95rem; }
     }
 
     @media (prefers-reduced-motion: no-preference) {
@@ -436,29 +493,44 @@
         <h1>Anup Kumar</h1>
         <p class="eyebrow">Senior Quantum Software Engineer at D-Wave</p>
         <p class="intro">I write calibration software for quantum hardware. Before D-Wave, I built randomized benchmarking experiments at Quantum Circuits and was a postdoctoral scholar at Lawrence Berkeley National Lab, where I worked on machine learning for transition state search.</p>
-        <p class="logo-label">Selected organizations and institutions</p>
-        <div class="org-strip" aria-label="Organizations and institutions">
-          <a class="org-logo org-logo--dwave" href="https://www.dwavequantum.com/" target="_blank" rel="noopener noreferrer" title="D-Wave">
-            <img src="assets/d-wave-logo.png" alt="" width="660" height="86" aria-hidden="true">
-            <span>D-Wave</span>
-          </a>
-          <a class="org-logo org-logo--qci" href="https://quantumcircuits.com/" target="_blank" rel="noopener noreferrer" title="Quantum Circuits">
-            <img src="assets/quantum-circuits-logo.png" alt="" width="1200" height="711" aria-hidden="true">
-            <span>Quantum Circuits</span>
-          </a>
-          <a class="org-logo org-logo--berkeley" href="https://www.lbl.gov/" target="_blank" rel="noopener noreferrer" title="Lawrence Berkeley National Laboratory">
-            <img src="assets/berkeley-lab-logo.svg" alt="" width="366" height="79" aria-hidden="true">
-            <span>Berkeley Lab</span>
-          </a>
-          <a class="org-logo org-logo--iu" href="https://bloomington.iu.edu/" target="_blank" rel="noopener noreferrer" title="Indiana University">
-            <img src="assets/indiana-university-logo.svg" alt="" width="129" height="150" aria-hidden="true">
-            <span>Indiana University</span>
-          </a>
-          <a class="org-logo org-logo--iitb" href="https://www.iitb.ac.in/" target="_blank" rel="noopener noreferrer" title="IIT Bombay">
-            <img src="assets/iit-bombay-logo.svg" alt="" width="475" height="463" aria-hidden="true">
-            <span>IIT Bombay</span>
-          </a>
-        </div>
+        <p class="logo-label">Career timeline · organizations and institutions</p>
+        <ol class="career-timeline" aria-label="Career timeline">
+          <li class="timeline-item">
+            <time class="timeline-year" datetime="2026">2026–present</time>
+            <a class="timeline-link timeline-link--dwave" href="https://www.dwavequantum.com/" target="_blank" rel="noopener noreferrer" title="D-Wave">
+              <img src="assets/d-wave-logo.png" alt="" width="660" height="86" aria-hidden="true">
+              <span><span class="timeline-name">D-Wave</span><span class="timeline-role">Senior Quantum Software Engineer</span></span>
+            </a>
+          </li>
+          <li class="timeline-item">
+            <time class="timeline-year" datetime="2024">2024–2026</time>
+            <a class="timeline-link timeline-link--qci" href="https://quantumcircuits.com/" target="_blank" rel="noopener noreferrer" title="Quantum Circuits">
+              <img src="assets/quantum-circuits-logo.png" alt="" width="1200" height="711" aria-hidden="true">
+              <span><span class="timeline-name">Quantum Circuits</span><span class="timeline-role">Quantum Software Engineer</span></span>
+            </a>
+          </li>
+          <li class="timeline-item">
+            <time class="timeline-year" datetime="2023">2023–2024</time>
+            <a class="timeline-link timeline-link--berkeley" href="https://www.lbl.gov/" target="_blank" rel="noopener noreferrer" title="Lawrence Berkeley National Laboratory">
+              <img src="assets/berkeley-lab-logo.svg" alt="" width="366" height="79" aria-hidden="true">
+              <span><span class="timeline-name">Berkeley Lab</span><span class="timeline-role">Postdoctoral Scholar</span></span>
+            </a>
+          </li>
+          <li class="timeline-item">
+            <time class="timeline-year" datetime="2015">2015–2022</time>
+            <a class="timeline-link timeline-link--iu" href="https://bloomington.iu.edu/" target="_blank" rel="noopener noreferrer" title="Indiana University">
+              <img src="assets/indiana-university-logo.svg" alt="" width="129" height="150" aria-hidden="true">
+              <span><span class="timeline-name">Indiana University</span><span class="timeline-role">PhD · Physical Chemistry</span></span>
+            </a>
+          </li>
+          <li class="timeline-item">
+            <time class="timeline-year" datetime="2010">2010–2015</time>
+            <a class="timeline-link timeline-link--iitb" href="https://www.iitb.ac.in/" target="_blank" rel="noopener noreferrer" title="IIT Bombay">
+              <img src="assets/iit-bombay-logo.svg" alt="" width="475" height="463" aria-hidden="true">
+              <span><span class="timeline-name">IIT Bombay</span><span class="timeline-role">Bachelor’s + Master’s · Chemistry</span></span>
+            </a>
+          </li>
+        </ol>
         <p>I received my Ph.D. in physical chemistry, with a minor in mathematics, from Indiana University Bloomington, advised by <a href="http://www.chem.indiana.edu/faculty/srinivasan-s-iyengar/">Prof. Srini Iyengar</a>. I did my bachelor’s and master’s in chemistry at IIT Bombay.</p>
       </section>
 
