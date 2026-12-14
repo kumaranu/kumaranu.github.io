@@ -266,30 +266,26 @@
     .timeline-link {
       min-height: 6.5rem;
       padding: .9rem 1rem;
-      display: grid;
-      grid-template-columns: 8.5rem 1fr;
-      align-items: center;
-      gap: 1.25rem;
+      display: block;
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: .65rem;
       color: var(--ink);
       text-decoration: none;
+      text-align: center;
     }
     .timeline-link img {
-      width: auto;
+      display: block;
+      width: 90%;
       height: auto;
-      max-width: 100%;
-      max-height: 3.5rem;
+      max-width: none;
+      max-height: none;
+      margin: 0 auto .75rem;
       object-fit: contain;
     }
     .timeline-link--dwave {
       background: #0f172a;
       color: #fff;
-    }
-    .timeline-link--iu img,
-    .timeline-link--iitb img {
-      margin: auto;
     }
     .timeline-name {
       display: block;
@@ -406,12 +402,7 @@
       }
       .timeline-item::before { left: 4.13rem; }
       .timeline-year { font-size: .72rem; }
-      .timeline-link {
-        grid-template-columns: 5.25rem 1fr;
-        gap: .75rem;
-        padding: .75rem;
-      }
-      .timeline-link img { max-height: 3.25rem; }
+      .timeline-link { padding: .75rem; }
       .timeline-name { font-size: .95rem; }
     }
 
