@@ -69,10 +69,28 @@
           <h2>Scientific software and workflow engineering</h2>
           <p>Beyond the model, I built software around it. The work involved extending Atomic Simulation Environment (ASE) for traditional and ML-based energy calculations on CPUs and GPUs, and using Fireworks to run transition state searches in parallel.</p>
           <ul>
-            <li>Added a NewtonNet recipe to QuAcc for reproducible workflow execution.</li>
+            <li>Contributed a NewtonNet calculator and reusable recipes to QuAcc for reproducible workflow execution.</li>
             <li>Developed Lagrangian path optimization for double-ended transition state searches.</li>
             <li>Connected model inference to existing scientific packages rather than creating an isolated tool.</li>
             <li>Designed calculations to run across CPU and GPU environments and parallel workflow workers.</li>
+          </ul>
+        </section>
+
+        <section id="collaboration">
+          <h2>Collaborative development in QuAcc</h2>
+          <p>My QuAcc work was developed through GitHub’s collaborative workflow: feature branches, pull requests, maintainer review, documentation, and automated validation. The contribution was designed to fit an established scientific Python package rather than operate as a separate script.</p>
+          <div class="callout">
+            <p><b>NewtonNet integration:</b> <a href="https://github.com/Quantum-Accelerators/quacc/pull/418" rel="noopener noreferrer">PR #418</a> added calculator support and reusable recipes, with unit tests, CI workflow updates, package configuration, documentation, and a changelog entry.</p>
+            <p><b>Double-ended searches:</b> <a href="https://github.com/Quantum-Accelerators/quacc/pull/2176" rel="noopener noreferrer">PR #2176</a> added ASE nudged elastic band support to the NewtonNet workflow, including geodesic preprocessing, result schemas, runner integrations, tests, and recipe dependencies.</p>
+          </div>
+          <h3>Engineering practices demonstrated</h3>
+          <ul>
+            <li><b>Object-oriented design:</b> integrated calculator, recipe, runner, schema, and type abstractions into the existing package architecture.</li>
+            <li><b>Unit testing and debugging:</b> wrote and refined pytest coverage for recipes, runners, schemas, and transition-state workflows.</li>
+            <li><b>CI/CD:</b> updated GitHub Actions test configuration and used automated checks to validate changes.</li>
+            <li><b>Code quality:</b> worked with repository linting and formatting expectations during review.</li>
+            <li><b>Python packaging:</b> added package modules, dependencies, configuration, and documentation for a reusable feature.</li>
+            <li><b>Collaborative version control:</b> delivered changes through focused pull requests and maintained code through review feedback.</li>
           </ul>
         </section>
 
@@ -105,6 +123,7 @@
           <a href="#method">ML Hessians</a>
           <a href="#results">Results</a>
           <a href="#software">Software</a>
+          <a href="#collaboration">QuAcc collaboration</a>
           <a href="#industry">Industry relevance</a>
           <a href="#publication">Publication</a>
           <a class="back" href="index.html">← Back to home</a>
