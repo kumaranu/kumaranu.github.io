@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Anup Kumar, quantum software engineer</title>
+<meta name="claude:search" content="Personal website of Anup Kumar, a quantum software engineer. Shows experience, research projects, publications and skills, with links to GitHub, Google Scholar and LinkedIn. A single-page portfolio and online CV.">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#222b35;--soft:#5f6b78;--line:#e2e6ea;--a:#1565c0;--nav:#f7f8fa;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14181d;--ink:#e6e9ed;--soft:#9da8b4;--line:#2c333c;--a:#77b7ff;--nav:#1b2027;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14181d;--ink:#e6e9ed;--soft:#9da8b4;--line:#2c333c;--a:#77b7ff;--nav:#1b2027;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(4rem + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.65 Lato,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--nav);z-index:10}
+a{color:var(--a);text-decoration:none}a:hover{text-decoration:underline}a:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);background:var(--nav);border-bottom:1px solid var(--line);z-index:5}
+nav,.page{max-width:66rem;margin:auto;padding:0 1.25rem}
+nav{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;padding-top:.75rem;padding-bottom:.75rem}
+nav b{margin-right:auto;font-size:1.1rem}
+.page{display:grid;grid-template-columns:15rem minmax(0,1fr);gap:3rem;padding-top:2.5rem}
+aside{text-align:center;align-self:start}
+.photo{width:12rem;height:12rem;border-radius:50%;margin:0 auto 1rem;background:var(--line);display:grid;place-items:center;font-size:3rem;color:var(--soft);position:relative;overflow:hidden}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+aside a{display:block;padding:.2rem 0}
+h1{font-size:2.2rem;margin:0;line-height:1.2}
+h2{font-size:1.5rem;margin:2.5rem 0 1rem;padding-bottom:.4rem;border-bottom:1px solid var(--line)}
+h3{font-size:1.05rem;margin:0;line-height:1.4}
+.role{font-weight:700;color:var(--soft);margin:.4rem 0 1.25rem}
+article{margin-bottom:1.4rem}article p{margin:.15rem 0}
+.news{display:grid;grid-template-columns:6.5rem 1fr;gap:.5rem 1rem;margin:0}.news dt{color:var(--soft)}.news dd{margin:0}
+.when{color:var(--soft);font-size:.92rem}
+footer{color:var(--soft);padding:2rem 0;font-size:.9rem}
+@media (max-width:46rem){.page{grid-template-columns:minmax(0,1fr);gap:1.5rem}}
+</style>
+</head>
+<body>
+<div class="bar"><nav><b>Anup Kumar</b><a href="#about">About</a><a href="#news">News</a><a href="#publications">Publications</a><a href="#research">Research</a><a href="#experience">Experience</a></nav></div>
+<div class="page">
+<aside><div class="photo">AK<img src="profile.jpg" alt="Portrait of Anup Kumar" onerror="this.remove()"></div><a href="mailto:anukumar94663@gmail.com">Email me</a><a href="https://github.com/kumaranu">GitHub</a><a href="https://scholar.google.com/citations?user=aPTlxaYAAAAJ&hl=en">Google Scholar</a><a href="https://www.linkedin.com/in/anup-kumar-0abba445/">LinkedIn</a></aside>
+<main>
+<section id="about"><h1>Anup Kumar</h1><p class="role">Senior Quantum Software Engineer at D-Wave</p>
+<p>I write calibration software for quantum hardware. Before D-Wave, I built randomized benchmarking experiments at Quantum Circuits and was a postdoctoral scholar at Lawrence Berkeley National Lab, where I worked on machine learning for transition state search.</p>
+<p>I received my Ph.D. in physical chemistry, with a minor in mathematics, from Indiana University Bloomington, advised by <a href="http://www.chem.indiana.edu/faculty/srinivasan-s-iyengar/">Prof. Srini Iyengar</a>. I did my bachelor’s and master’s in chemistry at IIT Bombay.</p></section>
+<section id="news"><h2>News</h2><dl class="news"><dt>Jan 2026</dt><dd>Joined D-Wave as a Senior Quantum Software Engineer.</dd><dt>Sep 2024</dt><dd>Joined Quantum Circuits as a Quantum Software Engineer.</dd><dt>2024</dt><dd>Our paper on ML-based Hessians for transition state optimization appeared in Nature Communications.</dd><dt>Fall 2023</dt><dd>Gave a talk on machine learning-based transition state search at the ACS Fall meeting in San Francisco.</dd><dt>Jan 2023</dt><dd>Started as a postdoc at Lawrence Berkeley National Lab.</dd></dl></section>
+<section id="publications"><h2>Publications</h2><article><h3><a href="https://www.nature.com/articles/s41467-024-52481-5">Analytical ab initio Hessian from a deep learning potential for transition state optimization</a></h3><p>Eric C.-Y. Yuan*, <b>Anup Kumar</b>*, Xingyi Guan, Eric D. Hermes, Andrew S. Rosen, Judit Zádor, Teresa Head-Gordon, Samuel M. Blau</p><p class="when">Nature Communications 15, 8865. *Equal first authors, 2024</p></article>
+<article><h3><a href="https://tinyurl.com/35butvha">Graph-theoretic molecular fragmentation in concert with tensor networks for accurate and efficient quantum nuclear dynamics</a></h3><p><b>Anup Kumar</b>, Nicole DeGregorio, Srinivasan S. Iyengar</p><p class="when">J. Chem. Theory Comput. 18, 12, 7243–7259, 2022</p></article>
+<article><h3><a href="https://tinyurl.com/2021paperJCTC">Graph-theory based molecular fragmentation for efficient and accurate potential surface calculations in multiple dimensions</a></h3><p><b>Anup Kumar</b>, Nicole DeGregorio, Srinivasan S. Iyengar</p><p class="when">J. Chem. Theory Comput. 17, 11, 6671–6690, 2021</p></article>
+<article><h3><a href="https://tinyurl.com/2020paperIJQC">Embedded, graph-theoretically defined many-body approximations for wavefunction-in-DFT and DFT-in-DFT: applications to gas- and condensed-phase AIMD, and potential surfaces for quantum nuclear effects</a></h3><p>Timothy C. Ricard, <b>Anup Kumar</b>, Srinivasan S. Iyengar</p><p class="when">Int. J. Quantum Chem. 120, 21, e26244, 2020</p></article>
+<article><h3><a href="https://tinyurl.com/2019paperJCTC">Fragment-based electronic structure for potential energy surfaces using a superposition of fragmentation topologies</a></h3><p><b>Anup Kumar</b>, Srinivasan S. Iyengar</p><p class="when">J. Chem. Theory Comput. 15, 5769, 2019</p></article>
+<article><h3><a href="https://tinyurl.com/2016paperChemPhysLett">Geometrical structure of meta-xylylene based symmetric polyradicals and their magnetic nature: a density functional study</a></h3><p>Arun K. Pal, <b>Anup Kumar</b>, Sambhu N. Datta</p><p class="when">Chem. Phys. Lett. 648, 189–194, 2016</p></article>
+</section>
+<section id="research"><h2>Research</h2><article><h3>Machine learning for transition state search</h3><p>Using ML-based Hessians cut optimization steps by 50%. I added a NewtonNet recipe to QuAcc and developed <a href="https://github.com/kumaranu/lag_opt_ts">Lagrangian path optimization</a> for double-ended searches.</p></article>
+<article><h3>Tensor networks for quantum dynamics</h3><p>Graph-theoretic methods reduced exponential complexity by 94% in 2D, 99.2% in 3D and 99% in 4D.</p></article>
+<article><h3>Coupled proton motion in many dimensions</h3><p>Unsupervised sampling used only 1% of grid data, with eigenstates agreeing with full-grid post-Hartree-Fock results to under 1 kcal/mol.</p></article>
+<article><h3>Drug discovery side projects</h3><p><a href="https://github.com/kumaranu/DrugDiscMDConformers">Conformational sampling</a> and <a href="https://github.com/kumaranu/MolecularDockingKit">molecular docking</a> for a cancer-related protein.</p></article></section>
+<section id="experience"><h2>Experience</h2><article><h3>Senior Quantum Software Engineer, D-Wave</h3><div class="when">January 2026 to present</div><p>I refactor the bootstrapping of quantum environments used to improve hardware iteratively, expand automated tests for experiments, and build configurable criteria for validating results.</p></article>
+<article><h3>Quantum Software Engineer, Quantum Circuits</h3><div class="when">September 2024 to January 2026</div><p>Built spectator and interleaved randomized benchmarking experiments for a codebase used daily across the company, and improved its pytest coverage.</p></article>
+<article><h3>Postdoctoral Scholar, Lawrence Berkeley National Lab</h3><div class="when">January 2023 to August 2024, with <a href="https://eta.lbl.gov/people/sam-blau">Dr. Sam Blau</a></div><p>Extended ASE for traditional and ML-based energy calculations on CPUs and GPUs, and used Fireworks to run transition state searches in parallel.</p></article>
+<article><h3>Co-founder, DealWithUs</h3><div class="when">May 2013 to August 2015, Mumbai</div><p>An online cashback platform covering more than 300 retailers.</p></article></section>
+<section id="skills"><h2>Skills, education and awards</h2><article><h3>Tools I work with</h3><p>Python, C++, Fortran, Shell and Matlab. Pytest, GitHub Actions, Qiskit and Qiskit Experiments, PyTorch, scikit-learn, NumPy, SciPy, ASE, RDKit, MongoDB, Gaussian, Q-Chem and Orca.</p></article>
+<article><h3>Ph.D. in Physical Chemistry, minor in Mathematics</h3><p>Indiana University Bloomington, 2015 to 2022, advised by <a href="http://www.chem.indiana.edu/faculty/srinivasan-s-iyengar/">Prof. Srini Iyengar</a></p></article>
+<article><h3>Bachelor’s and Master’s in Chemistry</h3><p>Indian Institute of Technology Bombay, 2010 to 2015</p></article>
+<article><h3>Awards</h3><p>Best poster, 50th Midwest Theoretical Chemistry Conference (2018). National Talent Search Scholarship (2007).</p></article></section>
+<footer>© Anup Kumar</footer>
+</main>
+</div>
+</body>
+</html>
