@@ -277,26 +277,20 @@
       text-decoration: none;
     }
     .timeline-link img {
-      width: 100%;
-      max-width: 8.5rem;
-      height: 3.5rem;
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: 3.5rem;
       object-fit: contain;
     }
     .timeline-link--dwave {
       background: #0f172a;
       color: #fff;
     }
-    .timeline-link--dwave img { max-width: 11.5rem; }
-    .timeline-link--iu img {
-      width: 3.5rem;
-      margin: auto;
-    }
+    .timeline-link--iu img,
     .timeline-link--iitb img {
-      width: 3.5rem;
       margin: auto;
     }
-    .timeline-link--qci img { max-width: 9rem; }
-    .timeline-link--berkeley img { max-width: 11.5rem; }
     .timeline-name {
       display: block;
       font-size: 1.05rem;
@@ -417,7 +411,7 @@
         gap: .75rem;
         padding: .75rem;
       }
-      .timeline-link img { height: 3.25rem; }
+      .timeline-link img { max-height: 3.25rem; }
       .timeline-name { font-size: .95rem; }
     }
 
