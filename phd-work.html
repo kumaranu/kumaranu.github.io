@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PhD Work — Graph-Theoretic Computational Chemistry | Anup Kumar</title>
+  <meta name="description" content="Anup Kumar's PhD work on graph-theoretic fragmentation, tensor networks, and efficient quantum nuclear dynamics for computational chemistry.">
+  <link rel="canonical" href="https://kumaranu.github.io/phd-work.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="work.css">
+</head>
+<body>
+  <div class="bar">
+    <nav aria-label="Primary navigation">
+      <b><a href="index.html">Anup Kumar</a></b>
+      <a href="phd-work.html" aria-current="page">PhD work</a>
+      <a href="postdoc-work.html">Postdoc work</a>
+      <a href="industry-work.html">Industry software</a>
+      <a href="index.html#experience">Experience</a>
+    </nav>
+  </div>
+
+  <div class="page">
+    <header class="hero">
+      <p class="kicker">PhD research · Computational chemistry</p>
+      <h1>Making quantum chemistry calculations scale through graph theory</h1>
+      <p class="lede">My doctoral work developed adaptive, graph-based decompositions for electronic structure and quantum nuclear dynamics. The goal was to retain chemical accuracy while avoiding the exponential cost that limits full-system simulations.</p>
+      <dl class="summary">
+        <div><dt>Core challenge</dt><dd>Exponential scaling of quantum calculations</dd></div>
+        <div><dt>Approach</dt><dd>Graph fragmentation + tensor networks</dd></div>
+        <div><dt>Validation</dt><dd>Full-grid and post-Hartree–Fock comparisons</dd></div>
+      </dl>
+    </header>
+
+    <div class="content">
+      <main>
+        <section id="overview">
+          <h2>Overview</h2>
+          <p>Accurate quantum chemistry is computationally demanding because interactions between electrons and nuclei grow rapidly with system size. My work addressed this bottleneck by identifying local interaction patterns, representing them as graphs, and composing many-body approximations from those patterns.</p>
+          <p>This approach is useful for both potential energy surfaces and quantum nuclear dynamics: it preserves the physical locality of a chemical system while creating a structure that can be parallelized, reused, and validated systematically.</p>
+        </section>
+
+        <section id="fragmentation">
+          <h2>Graph-theoretic molecular fragmentation</h2>
+          <p>I developed a fragmentation framework that represents a molecule or molecular cluster as nodes and edges. Nodes identify chemically meaningful regions, while edges encode the local interactions that must be treated together.</p>
+          <h3>How it worked</h3>
+          <ul>
+            <li>Coarse-grained the full system into local regions based on chemical connectivity.</li>
+            <li>Constructed graphs from defined interaction envelopes rather than relying on one fixed partition.</li>
+            <li>Combined many-body corrections through graph-theoretic methods to recover higher-level interactions.</li>
+            <li>Used a superposition of fragmentation topologies to make potential surface calculations less sensitive to a single arbitrary decomposition.</li>
+          </ul>
+          <p>The resulting methods support ONIOM-like embedding: a lower-cost calculation describes the full system, and targeted corrections recover higher-level electronic structure effects where they matter.</p>
+        </section>
+
+        <section id="dynamics">
+          <h2>Tensor networks for quantum nuclear dynamics</h2>
+          <p>For nuclear motion, the cost is especially severe because the wavefunction is represented on a multidimensional grid. I combined graph-theoretic fragmentation with tensor-network representations to reduce the effective dimensionality of these calculations.</p>
+          <div class="callout">
+            <p><b>Measured reduction in exponential complexity:</b> 94% in two dimensions, 99.2% in three dimensions, and 99% in four dimensions, relative to the corresponding full representation.</p>
+          </div>
+          <p>This work made it possible to calculate quantum nuclear dynamics for systems that would otherwise require prohibitively large wavefunction tensors.</p>
+        </section>
+
+        <section id="validation">
+          <h2>Validation and scientific reliability</h2>
+          <p>Algorithmic speedups are only useful if they preserve the chemistry. I validated the approximations against established full-grid and post-Hartree–Fock results.</p>
+          <ul>
+            <li>Used only 1% of the full grid data in an unsupervised sampling study.</li>
+            <li>Recovered eigenstates within 1 kcal/mol of full-grid post-Hartree–Fock results.</li>
+            <li>Applied the methods across gas-phase dynamics, condensed-phase simulations, basis extrapolation, and potential energy surfaces.</li>
+          </ul>
+        </section>
+
+        <section id="industry">
+          <h2>What this work translates to in industry</h2>
+          <p>The central engineering themes are directly relevant to scientific software teams: decomposing a large problem, designing reusable abstractions, testing numerical approximations, and communicating tradeoffs between accuracy and cost.</p>
+          <ul>
+            <li><b>Scalable algorithm design:</b> reduce problem dimensionality without discarding the physically important interactions.</li>
+            <li><b>Modular scientific software:</b> separate graph construction, many-body evaluation, and numerical solvers.</li>
+            <li><b>Benchmark-driven development:</b> compare approximate results against trusted references and report error bounds.</li>
+            <li><b>High-performance computing:</b> structure calculations for local evaluation and parallel execution.</li>
+          </ul>
+        </section>
+
+        <section id="publications">
+          <h2>Selected publications</h2>
+          <div class="publication">
+            <h3><a href="https://tinyurl.com/35butvha" rel="noopener noreferrer">Graph-theoretic molecular fragmentation in concert with tensor networks for accurate and efficient quantum nuclear dynamics</a></h3>
+            <p class="title">J. Chem. Theory Comput. 18, 7243–7259, 2022</p>
+            <p>Developed a tensor-network form of graph-theoretic molecular fragmentation for accurate and efficient quantum nuclear dynamics.</p>
+          </div>
+          <div class="publication">
+            <h3><a href="https://tinyurl.com/2021paperJCTC" rel="noopener noreferrer">Graph-theory based molecular fragmentation for efficient and accurate potential surface calculations in multiple dimensions</a></h3>
+            <p class="title">J. Chem. Theory Comput. 17, 6671–6690, 2021</p>
+            <p>Created a graph-theory-based fragmentation method for multiple-dimensional potential energy surfaces.</p>
+          </div>
+          <div class="publication">
+            <h3><a href="https://tinyurl.com/2020paperIJQC" rel="noopener noreferrer">Embedded, graph-theoretically defined many-body approximations</a></h3>
+            <p class="title">Int. J. Quantum Chem. 120, e26244, 2020</p>
+            <p>Applied graph-theoretic many-body approximations to AIMD, condensed-phase DFT, basis extrapolation, and quantum nuclear effects.</p>
+          </div>
+          <div class="publication">
+            <h3><a href="https://tinyurl.com/2019paperJCTC" rel="noopener noreferrer">Fragment-based electronic structure for potential energy surfaces using a superposition of fragmentation topologies</a></h3>
+            <p class="title">J. Chem. Theory Comput. 15, 5769, 2019</p>
+            <p>Used multiple fragmentation topologies to improve the robustness of fragment-based potential surface calculations.</p>
+          </div>
+        </section>
+      </main>
+
+      <aside aria-label="On this page">
+        <div class="toc">
+          <b>On this page</b>
+          <a href="#overview">Overview</a>
+          <a href="#fragmentation">Fragmentation</a>
+          <a href="#dynamics">Quantum dynamics</a>
+          <a href="#validation">Validation</a>
+          <a href="#industry">Industry relevance</a>
+          <a href="#publications">Publications</a>
+          <a class="back" href="index.html">← Back to home</a>
+        </div>
+      </aside>
+    </div>
+    <footer>© 2026 Anup Kumar</footer>
+  </div>
+</body>
+</html>

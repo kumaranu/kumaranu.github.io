@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quantum Software Engineering — QCI and D-Wave | Anup Kumar</title>
+  <meta name="description" content="Anup Kumar's quantum software engineering work at Quantum Circuits and D-Wave, including randomized benchmarking, hardware calibration, testing, and validation.">
+  <link rel="canonical" href="https://kumaranu.github.io/industry-work.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="work.css">
+</head>
+<body>
+  <div class="bar">
+    <nav aria-label="Primary navigation">
+      <b><a href="index.html">Anup Kumar</a></b>
+      <a href="phd-work.html">PhD work</a>
+      <a href="postdoc-work.html">Postdoc work</a>
+      <a href="industry-work.html" aria-current="page">Industry software</a>
+      <a href="index.html#experience">Experience</a>
+    </nav>
+  </div>
+
+  <div class="page">
+    <header class="hero">
+      <p class="kicker">Industry · Quantum software engineering</p>
+      <h1>Software for experiments, calibration, and hardware iteration</h1>
+      <p class="lede">My industry work spans two quantum hardware teams: building randomized benchmarking experiments at Quantum Circuits and refactoring calibration environment bootstrapping at D-Wave. The common thread is reliable software for experimental systems where data quality and reproducibility matter.</p>
+      <dl class="summary">
+        <div><dt>Quantum Circuits</dt><dd>Randomized benchmarking experiments</dd></div>
+        <div><dt>D-Wave</dt><dd>Calibration environment bootstrapping</dd></div>
+        <div><dt>Engineering focus</dt><dd>Testing, validation, and configurability</dd></div>
+      </dl>
+    </header>
+
+    <div class="content">
+      <main>
+        <section id="qci">
+          <h2>Quantum Circuits: randomized benchmarking software</h2>
+          <p>At Quantum Circuits, I built spectator and interleaved randomized benchmarking experiments for a codebase used daily across the company. Randomized benchmarking measures how gate operations perform by applying sequences whose ideal result is known, then analyzing the decay of the measured result.</p>
+          <h3>What I built</h3>
+          <ul>
+            <li>Implemented spectator randomized benchmarking experiments for characterizing the effects of idle or spectator qubits.</li>
+            <li>Implemented interleaved randomized benchmarking experiments for estimating the performance of targeted gate operations.</li>
+            <li>Integrated the experiments with an existing shared codebase rather than creating a standalone research tool.</li>
+            <li>Improved pytest coverage for the experiment code to make behavior easier to verify and maintain.</li>
+          </ul>
+          <h3>Engineering considerations</h3>
+          <p>Experiment software has to balance scientific flexibility with operational consistency. The code needs to produce repeatable sequences, preserve the intended experimental structure, and make failures visible when hardware or data do not behave as expected.</p>
+          <div class="callout">
+            <p><b>Impact:</b> The experiments became part of a codebase used daily across the company, increasing the reach of the implementation beyond a single research workflow.</p>
+          </div>
+        </section>
+
+        <section id="dwave">
+          <h2>D-Wave: calibration environment bootstrapping</h2>
+          <p>At D-Wave, I work on the bootstrapping of quantum environments used to improve hardware iteratively. Calibration is a feedback loop: software creates experiments, collects measurements, evaluates the results, and prepares the next configuration.</p>
+          <h3>What I work on</h3>
+          <ul>
+            <li>Refactor environment bootstrapping so hardware calibration workflows are easier to configure and maintain.</li>
+            <li>Expand automated tests for experiments to catch regressions before they reach hardware workflows.</li>
+            <li>Build configurable criteria for validating experimental results rather than hard-coding one decision path.</li>
+          </ul>
+          <h3>Engineering considerations</h3>
+          <p>Calibration software must handle incomplete or noisy measurements without hiding uncertainty. Configurable validation lets teams change acceptance criteria for different hardware, experiments, and stages of the workflow while keeping the underlying execution logic reusable.</p>
+          <div class="callout">
+            <p><b>Design goal:</b> Make hardware iteration faster and more reliable by separating environment setup, experiment execution, result validation, and configuration.</p>
+          </div>
+        </section>
+
+        <section id="patterns">
+          <h2>Common engineering patterns</h2>
+          <p>Across QCI and D-Wave, the work emphasizes the same production software concerns:</p>
+          <ul>
+            <li><b>Experiment design as code:</b> represent scientific procedures in reusable, testable components.</li>
+            <li><b>Automated verification:</b> use unit and integration tests to protect behavior in shared codebases.</li>
+            <li><b>Configurable validation:</b> make acceptance criteria explicit and adjustable instead of embedding assumptions.</li>
+            <li><b>Observability:</b> expose enough context to diagnose failed experiments, bad data, or configuration drift.</li>
+            <li><b>Incremental refactoring:</b> improve architecture without disrupting active hardware workflows.</li>
+          </ul>
+        </section>
+
+        <section id="roles">
+          <h2>Roles and timeline</h2>
+          <div class="publication">
+            <h3>Senior Quantum Software Engineer · D-Wave</h3>
+            <p class="title">January 2026 to present</p>
+            <p>Refactoring quantum environment bootstrapping, expanding automated experiment tests, and developing configurable result-validation criteria.</p>
+          </div>
+          <div class="publication">
+            <h3>Quantum Software Engineer · Quantum Circuits</h3>
+            <p class="title">September 2024 to January 2026</p>
+            <p>Built spectator and interleaved randomized benchmarking experiments and improved pytest coverage in a daily-use company codebase.</p>
+          </div>
+        </section>
+      </main>
+
+      <aside aria-label="On this page">
+        <div class="toc">
+          <b>On this page</b>
+          <a href="#qci">Quantum Circuits</a>
+          <a href="#dwave">D-Wave</a>
+          <a href="#patterns">Common patterns</a>
+          <a href="#roles">Roles and timeline</a>
+          <a class="back" href="index.html">← Back to home</a>
+        </div>
+      </aside>
+    </div>
+    <footer>© 2026 Anup Kumar</footer>
+  </div>
+</body>
+</html>
