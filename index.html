@@ -200,6 +200,38 @@
     }
     .news dt { color: var(--muted); font-weight: 700; }
     .news dd { margin: 0; }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .9rem;
+    }
+    .card {
+      padding: 1rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: .65rem;
+    }
+    .card h3 { margin: 0 0 .35rem; }
+    .card p:last-child { margin-bottom: 0; }
+    .card .metric {
+      display: block;
+      margin-bottom: .25rem;
+      color: var(--accent);
+      font-size: 1.35rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    .skills-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem; }
+    .skill-group h3 { margin-top: 0; }
+    .chips { display: flex; flex-wrap: wrap; gap: .45rem; }
+    .chip {
+      padding: .28rem .55rem;
+      background: var(--accent-soft);
+      border-radius: 999px;
+      color: var(--ink);
+      font-size: .86rem;
+      line-height: 1.35;
+    }
     .publication-title { display: inline-block; }
     .authors { color: var(--muted); }
     footer {
@@ -232,6 +264,7 @@
       .links a { padding: .25rem 0; }
       h1 { font-size: 2.35rem; }
       .news { grid-template-columns: 5.5rem 1fr; gap: .55rem .8rem; }
+      .card-grid, .skills-grid { grid-template-columns: 1fr; }
     }
 
     @media (prefers-reduced-motion: no-preference) {
@@ -296,9 +329,11 @@
 
       <section id="work">
         <h2>Selected work</h2>
-        <article><h3><a href="phd-work.html">PhD: graph-theoretic computational chemistry</a></h3><p>Graph fragmentation and tensor networks for efficient electronic structure and quantum nuclear dynamics.</p></article>
-        <article><h3><a href="postdoc-work.html">Postdoc: machine learning for transition state search</a></h3><p>Analytical Hessians from differentiable neural networks, automated workflows, and robust reaction optimization.</p></article>
-        <article><h3><a href="industry-work.html">Industry: quantum software engineering</a></h3><p>Randomized benchmarking at Quantum Circuits and calibration software at D-Wave.</p></article>
+        <div class="card-grid">
+          <article class="card"><h3><a href="phd-work.html">PhD · Computational chemistry</a></h3><p>Graph fragmentation + tensor networks for scalable quantum calculations.</p></article>
+          <article class="card"><h3><a href="postdoc-work.html">Postdoc · ML for chemistry</a></h3><p>Learned Hessians for faster, robust transition-state search.</p></article>
+          <article class="card"><h3><a href="industry-work.html">Industry · Quantum software</a></h3><p>Randomized benchmarking at QCI; calibration software at D-Wave.</p></article>
+        </div>
       </section>
 
       <section id="news">
@@ -348,33 +383,36 @@
 
       <section id="research">
         <h2>Research</h2>
-        <article><h3>Machine learning for transition state search</h3><p>Using ML-based Hessians cut optimization steps by 50%. I added a NewtonNet recipe to QuAcc and developed <a href="https://github.com/kumaranu/lag_opt_ts" rel="noopener noreferrer">Lagrangian path optimization</a> for double-ended searches.</p></article>
-        <article><h3>Tensor networks for quantum dynamics</h3><p>Graph-theoretic methods reduced exponential complexity by 94% in 2D, 99.2% in 3D and 99% in 4D.</p></article>
-        <article><h3>Coupled proton motion in many dimensions</h3><p>Unsupervised sampling used only 1% of grid data, with eigenstates agreeing with full-grid post-Hartree–Fock results to under 1 kcal/mol.</p></article>
-        <article><h3>Drug discovery side projects</h3><p><a href="https://github.com/kumaranu/DrugDiscMDConformers" rel="noopener noreferrer">Conformational sampling</a> and <a href="https://github.com/kumaranu/MolecularDockingKit" rel="noopener noreferrer">molecular docking</a> for a cancer-related protein.</p></article>
+        <div class="card-grid">
+          <article class="card"><h3>ML transition-state search</h3><span class="metric">2–3× fewer steps</span><p>NewtonNet Hessians + <a href="https://github.com/kumaranu/lag_opt_ts" rel="noopener noreferrer">Lagrangian path optimization</a>.</p></article>
+          <article class="card"><h3>Tensor-network dynamics</h3><span class="metric">94–99% lower complexity</span><p>Graph fragmentation across 2D–4D systems.</p></article>
+          <article class="card"><h3>Coupled proton motion</h3><span class="metric">1% grid · &lt;1 kcal/mol</span><p>Unsupervised sampling matched full-grid post-Hartree–Fock eigenstates.</p></article>
+          <article class="card"><h3>Drug-discovery projects</h3><p><a href="https://github.com/kumaranu/DrugDiscMDConformers" rel="noopener noreferrer">Conformational sampling</a> + <a href="https://github.com/kumaranu/MolecularDockingKit" rel="noopener noreferrer">molecular docking</a>.</p></article>
+        </div>
       </section>
 
       <section id="experience">
         <h2>Experience</h2>
-        <article><h3>Senior Quantum Software Engineer, D-Wave</h3><div class="when">January 2026 to present</div><p>I refactor the bootstrapping of quantum environments used to improve hardware iteratively, expand automated tests for experiments, and build configurable criteria for validating results.</p></article>
-        <article><h3>Quantum Software Engineer, Quantum Circuits</h3><div class="when">September 2024 to January 2026</div><p>Built spectator and interleaved randomized benchmarking experiments for a codebase used daily across the company, and improved its pytest coverage.</p></article>
-        <article><h3>Postdoctoral Scholar, Lawrence Berkeley National Lab</h3><div class="when">January 2023 to August 2024, with <a href="https://eta.lbl.gov/people/sam-blau" rel="noopener noreferrer">Dr. Sam Blau</a></div><p>Extended ASE for traditional and ML-based energy calculations on CPUs and GPUs, and used Fireworks to run transition state searches in parallel.</p></article>
-        <article><h3>Co-founder, DealWithUs</h3><div class="when">May 2013 to August 2015, Mumbai</div><p>An online cashback platform covering more than 300 retailers.</p></article>
+        <div class="card-grid">
+          <article class="card"><h3>D-Wave · Senior Quantum Software Engineer</h3><div class="when">2026–present</div><p>Calibration bootstrapping, experiment tests, configurable validation.</p></article>
+          <article class="card"><h3>Quantum Circuits · Quantum Software Engineer</h3><div class="when">2024–2026</div><p>Randomized benchmarking experiments + pytest coverage in a daily-use codebase.</p></article>
+          <article class="card"><h3>LBNL · Postdoctoral Scholar</h3><div class="when">2023–2024 · <a href="https://eta.lbl.gov/people/sam-blau" rel="noopener noreferrer">Sam Blau</a></div><p>ASE/ML calculations on CPU/GPU; Fireworks transition-state workflows.</p></article>
+          <article class="card"><h3>DealWithUs · Co-founder</h3><div class="when">2013–2015 · Mumbai</div><p>Cashback platform serving 300+ retailers.</p></article>
+        </div>
       </section>
 
       <section id="skills">
         <h2>Skills, education and awards</h2>
-        <article>
-          <h3>Scientific software engineering</h3>
-          <p>Production quantum software engineering across D-Wave and Quantum Circuits, with extensive work in shared scientific codebases. Experienced with Python object-oriented design, debugging, unit testing, configuration, refactoring, and collaborative issue resolution.</p>
-          <p>Comfortable with Git and GitHub pull-request workflows, code review, branch-based development, documentation, regression testing, and maintaining software used by hardware and research teams.</p>
-          <p>Built and maintained CI/CD workflows with GitHub Actions, added regression tests with pytest, and used linting and formatting tools to keep scientific Python code consistent. Familiar with Python packaging, dependency management, package configuration, and release-oriented development.</p>
-        </article>
-        <article><h3>Scientific computing tools</h3><p>PyTorch, scikit-learn, NumPy, SciPy, ASE, RDKit, Qiskit and Qiskit Experiments, MongoDB, Gaussian, Q-Chem and Orca.</p></article>
-        <article><h3>Programming languages and environments</h3><p>Python, C++, Fortran, Shell and Matlab. Linux/HPC environments, GitHub Actions, pytest, and Python package tooling.</p></article>
-        <article><h3>Ph.D. in Physical Chemistry, minor in Mathematics</h3><p>Indiana University Bloomington, 2015 to 2022, advised by <a href="http://www.chem.indiana.edu/faculty/srinivasan-s-iyengar/">Prof. Srini Iyengar</a></p></article>
-        <article><h3>Bachelor’s and Master’s in Chemistry</h3><p>Indian Institute of Technology Bombay, 2010 to 2015</p></article>
-        <article><h3>Awards</h3><p>Best poster, 50th Midwest Theoretical Chemistry Conference (2018). National Talent Search Scholarship (2007).</p></article>
+        <div class="skills-grid">
+          <article class="card skill-group"><h3>Software engineering</h3><div class="chips"><span class="chip">Python</span><span class="chip">OOP</span><span class="chip">Debugging</span><span class="chip">pytest</span><span class="chip">CI/CD</span><span class="chip">GitHub</span><span class="chip">Linting</span><span class="chip">Packaging</span><span class="chip">Refactoring</span></div></article>
+          <article class="card skill-group"><h3>Scientific computing</h3><div class="chips"><span class="chip">PyTorch</span><span class="chip">NumPy</span><span class="chip">SciPy</span><span class="chip">ASE</span><span class="chip">RDKit</span><span class="chip">Qiskit</span><span class="chip">scikit-learn</span><span class="chip">MongoDB</span><span class="chip">Gaussian</span><span class="chip">Q-Chem</span><span class="chip">Orca</span></div></article>
+          <article class="card skill-group"><h3>Languages &amp; environments</h3><div class="chips"><span class="chip">Python</span><span class="chip">C++</span><span class="chip">Fortran</span><span class="chip">Shell</span><span class="chip">Matlab</span><span class="chip">Linux/HPC</span><span class="chip">GitHub Actions</span></div></article>
+        </div>
+        <div class="card-grid">
+          <article class="card"><h3>Ph.D. · Physical Chemistry + Math minor</h3><div class="when">Indiana University · 2015–2022</div><p>Advisor: <a href="http://www.chem.indiana.edu/faculty/srinivasan-s-iyengar/">Prof. Srini Iyengar</a></p></article>
+          <article class="card"><h3>Bachelor’s + Master’s · Chemistry</h3><div class="when">IIT Bombay · 2010–2015</div></article>
+          <article class="card"><h3>Awards</h3><p>Midwest Theoretical Chemistry Conference · Best Poster (2018)<br>National Talent Search Scholarship (2007)</p></article>
+        </div>
       </section>
 
       <footer>© 2026 Anup Kumar</footer>

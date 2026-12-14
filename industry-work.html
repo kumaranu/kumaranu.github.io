@@ -26,7 +26,7 @@
     <header class="hero">
       <p class="kicker">Industry · Quantum software engineering</p>
       <h1>Software for experiments, calibration, and hardware iteration</h1>
-      <p class="lede">My industry work spans two quantum hardware teams: building randomized benchmarking experiments at Quantum Circuits and refactoring calibration environment bootstrapping at D-Wave. The common thread is reliable software for experimental systems where data quality and reproducibility matter.</p>
+      <p class="lede">Reliable experiment and calibration software across two quantum hardware teams.</p>
       <dl class="summary">
         <div><dt>Quantum Circuits</dt><dd>Randomized benchmarking experiments</dd></div>
         <div><dt>D-Wave</dt><dd>Calibration environment bootstrapping</dd></div>
@@ -38,7 +38,7 @@
       <main>
         <section id="qci">
           <h2>Quantum Circuits: randomized benchmarking software</h2>
-          <p>At Quantum Circuits, I built spectator and interleaved randomized benchmarking experiments for a codebase used daily across the company. Randomized benchmarking measures how gate operations perform by applying sequences whose ideal result is known, then analyzing the decay of the measured result.</p>
+          <p>Built spectator and interleaved randomized benchmarking experiments in a daily-use company codebase.</p>
           <h3>What I built</h3>
           <ul>
             <li>Implemented spectator randomized benchmarking experiments for characterizing the effects of idle or spectator qubits.</li>
@@ -46,8 +46,6 @@
             <li>Integrated the experiments with an existing shared codebase rather than creating a standalone research tool.</li>
             <li>Improved pytest coverage for the experiment code to make behavior easier to verify and maintain.</li>
           </ul>
-          <h3>Engineering considerations</h3>
-          <p>Experiment software has to balance scientific flexibility with operational consistency. The code needs to produce repeatable sequences, preserve the intended experimental structure, and make failures visible when hardware or data do not behave as expected.</p>
           <div class="callout">
             <p><b>Impact:</b> The experiments became part of a codebase used daily across the company, increasing the reach of the implementation beyond a single research workflow.</p>
           </div>
@@ -55,15 +53,13 @@
 
         <section id="dwave">
           <h2>D-Wave: calibration environment bootstrapping</h2>
-          <p>At D-Wave, I work on the bootstrapping of quantum environments used to improve hardware iteratively. Calibration is a feedback loop: software creates experiments, collects measurements, evaluates the results, and prepares the next configuration.</p>
+          <p>Refactor quantum environment bootstrapping for iterative hardware calibration.</p>
           <h3>What I work on</h3>
           <ul>
             <li>Refactor environment bootstrapping so hardware calibration workflows are easier to configure and maintain.</li>
             <li>Expand automated tests for experiments to catch regressions before they reach hardware workflows.</li>
             <li>Build configurable criteria for validating experimental results rather than hard-coding one decision path.</li>
           </ul>
-          <h3>Engineering considerations</h3>
-          <p>Calibration software must handle incomplete or noisy measurements without hiding uncertainty. Configurable validation lets teams change acceptance criteria for different hardware, experiments, and stages of the workflow while keeping the underlying execution logic reusable.</p>
           <div class="callout">
             <p><b>Design goal:</b> Make hardware iteration faster and more reliable by separating environment setup, experiment execution, result validation, and configuration.</p>
           </div>
@@ -71,22 +67,14 @@
 
         <section id="patterns">
           <h2>Common engineering patterns</h2>
-          <p>Across QCI and D-Wave, the work emphasizes the same production software concerns:</p>
-          <ul>
-            <li><b>Experiment design as code:</b> represent scientific procedures in reusable, testable components.</li>
-            <li><b>Automated verification:</b> use unit and integration tests to protect behavior in shared codebases.</li>
-            <li><b>Configurable validation:</b> make acceptance criteria explicit and adjustable instead of embedding assumptions.</li>
-            <li><b>Observability:</b> expose enough context to diagnose failed experiments, bad data, or configuration drift.</li>
-            <li><b>Incremental refactoring:</b> improve architecture without disrupting active hardware workflows.</li>
-          </ul>
+          <div class="chips"><span class="chip">Experiment-as-code</span><span class="chip">Automated verification</span><span class="chip">Configurable validation</span><span class="chip">Observability</span><span class="chip">Incremental refactoring</span></div>
         </section>
 
         <section id="proprietary">
           <h2>Additional proprietary production work</h2>
-          <p>My D-Wave and Quantum Circuits work also includes a broader set of proprietary contributions that cannot be displayed in public repositories. These contributions are maintained under my company GitHub account, <a href="https://github.com/qci-kumar" rel="noopener noreferrer">qci-kumar</a>, where the public profile and activity badges provide additional evidence of sustained software development.</p>
-          <p>Because the code is private, I describe the work at the level permitted by my employers. The experience includes developing and maintaining shared Python systems, debugging production failures, improving test coverage, participating in collaborative review, integrating changes across teams, and evolving software used for real quantum hardware workflows.</p>
+          <p>My D-Wave and Quantum Circuits work includes extensive proprietary contributions maintained under <a href="https://github.com/qci-kumar" rel="noopener noreferrer">qci-kumar</a>. The public profile and activity badges show sustained development; the private code is described only at the level permitted by my employers.</p>
           <div class="callout">
-            <p><b>Production scope:</b> Experiment software, hardware calibration, automated validation, configuration, test infrastructure, refactoring, and team-based GitHub development.</p>
+            <p><b>Production scope:</b> Shared Python systems, experiment software, hardware calibration, testing, validation, configuration, refactoring, and collaborative GitHub development.</p>
           </div>
         </section>
 

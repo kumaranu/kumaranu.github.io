@@ -26,7 +26,7 @@
     <header class="hero">
       <p class="kicker">Postdoctoral research · ML for scientific computing</p>
       <h1>Faster, more reliable transition state search with learned Hessians</h1>
-      <p class="lede">At Lawrence Berkeley National Lab, I worked on machine learning potentials and automated workflows for reaction pathway calculations. My core contribution was using differentiable neural networks to produce analytical Hessians for transition state optimization.</p>
+      <p class="lede">Differentiable neural-network Hessians for faster, more reliable reaction pathway calculations.</p>
       <dl class="summary">
         <div><dt>Model</dt><dd>NewtonNet equivariant neural network</dd></div>
         <div><dt>Result</dt><dd>2–3× fewer optimization steps</dd></div>
@@ -38,72 +38,52 @@
       <main>
         <section id="challenge">
           <h2>The problem</h2>
-          <p>Transition states are first-order saddle points on a potential energy surface. Locating them is central to predicting reaction barriers, but traditional optimizers rely on approximate Hessians and repeated electronic structure calculations. Poor initial guesses and inaccurate curvature estimates can make searches slow or fail entirely.</p>
-          <p>The challenge was to accelerate this process without sacrificing the robustness required for real chemical reactions.</p>
+          <p>Finding reaction transition states requires repeated electronic-structure calculations and reliable curvature estimates. Poor guesses make searches slow or fail.</p>
         </section>
 
         <section id="method">
           <h2>Analytical Hessians from a machine learning potential</h2>
-          <p>I worked on NewtonNet, a fully differentiable equivariant neural network trained on thousands of organic reactions. Because the model is differentiable, its analytical Hessian can be computed directly rather than approximated through quasi-Newton updates.</p>
-          <h3>Why the Hessian matters</h3>
-          <p>The Hessian describes local curvature of the potential energy surface. Supplying a high-quality Hessian at each optimization step gives the optimizer better information about the reaction coordinate and helps it distinguish a true transition state from a nearby minimum or higher-order saddle point.</p>
-          <h3>Workflow integration</h3>
-          <ul>
-            <li>Generated and curated reaction data for model training.</li>
-            <li>Derived analytical Hessians from the learned potential.</li>
-            <li>Integrated learned Hessians into transition state optimization loops.</li>
-            <li>Built automated workflows so data generation, inference, and optimization could be reproduced.</li>
-          </ul>
+          <p>NewtonNet is a differentiable equivariant network trained on thousands of organic reactions. Its analytical Hessian supplies curvature at every optimization step instead of relying on quasi-Newton approximations.</p>
+          <div class="compact-grid">
+            <div class="compact-card"><h3>Data</h3><p>Curated reaction training data.</p></div>
+            <div class="compact-card"><h3>Model</h3><p>Derived analytical Hessians.</p></div>
+            <div class="compact-card"><h3>Optimize</h3><p>Integrated Hessians into search loops.</p></div>
+            <div class="compact-card"><h3>Automate</h3><p>Reproduced data, inference, and optimization.</p></div>
+          </div>
         </section>
 
         <section id="results">
           <h2>Results and validation</h2>
-          <p>The learned Hessian method was tested on 240 unseen organic reactions, including degraded initial structures that are common in automated reaction discovery.</p>
+          <p>Tested on 240 unseen reactions, including degraded initial structures.</p>
           <div class="callout">
             <p><b>Outcome:</b> The method found transition states robustly while reducing the number of optimization steps to convergence by 2–3× compared with quasi-Newton DFT and machine-learning methods.</p>
           </div>
-          <p>These results demonstrate that a learned model can do more than predict energies: differentiable model derivatives can provide scientifically meaningful information for optimization.</p>
         </section>
 
         <section id="software">
           <h2>Scientific software and workflow engineering</h2>
-          <p>Beyond the model, I built software around it. The work involved extending Atomic Simulation Environment (ASE) for traditional and ML-based energy calculations on CPUs and GPUs, and using Fireworks to run transition state searches in parallel.</p>
-          <ul>
-            <li>Contributed a NewtonNet calculator and reusable recipes to QuAcc for reproducible workflow execution.</li>
-            <li>Developed Lagrangian path optimization for double-ended transition state searches.</li>
-            <li>Connected model inference to existing scientific packages rather than creating an isolated tool.</li>
-            <li>Designed calculations to run across CPU and GPU environments and parallel workflow workers.</li>
-          </ul>
+          <div class="chips"><span class="chip">ASE extensions</span><span class="chip">QuAcc recipes</span><span class="chip">CPU/GPU</span><span class="chip">Fireworks</span><span class="chip">Lagrangian paths</span></div>
         </section>
 
         <section id="collaboration">
           <h2>Collaborative development in QuAcc</h2>
-          <p>My QuAcc work was developed through GitHub’s collaborative workflow: feature branches, pull requests, maintainer review, documentation, and automated validation. The contribution was designed to fit an established scientific Python package rather than operate as a separate script.</p>
+          <p>My QuAcc contributions used GitHub branches, pull requests, maintainer review, documentation, and automated validation within an established scientific Python package.</p>
           <div class="callout">
-            <p><b>NewtonNet integration:</b> <a href="https://github.com/Quantum-Accelerators/quacc/pull/418" rel="noopener noreferrer">PR #418</a> added calculator support and reusable recipes, with unit tests, CI workflow updates, package configuration, documentation, and a changelog entry.</p>
-            <p><b>Double-ended searches:</b> <a href="https://github.com/Quantum-Accelerators/quacc/pull/2176" rel="noopener noreferrer">PR #2176</a> added ASE nudged elastic band support to the NewtonNet workflow, including geodesic preprocessing, result schemas, runner integrations, tests, and recipe dependencies.</p>
+            <p><b>NewtonNet:</b> <a href="https://github.com/Quantum-Accelerators/quacc/pull/418" rel="noopener noreferrer">PR #418</a> added calculator support and reusable recipes, including tests, CI updates, packaging, documentation, and a changelog entry.</p>
+            <p><b>Double-ended searches:</b> <a href="https://github.com/Quantum-Accelerators/quacc/pull/2176" rel="noopener noreferrer">PR #2176</a> added ASE nudged elastic band support, geodesic preprocessing, schemas, runner integration, tests, and dependencies.</p>
           </div>
           <h3>Engineering practices demonstrated</h3>
           <ul>
-            <li><b>Object-oriented design:</b> integrated calculator, recipe, runner, schema, and type abstractions into the existing package architecture.</li>
-            <li><b>Unit testing and debugging:</b> wrote and refined pytest coverage for recipes, runners, schemas, and transition-state workflows.</li>
-            <li><b>CI/CD:</b> updated GitHub Actions test configuration and used automated checks to validate changes.</li>
-            <li><b>Code quality:</b> worked with repository linting and formatting expectations during review.</li>
-            <li><b>Python packaging:</b> added package modules, dependencies, configuration, and documentation for a reusable feature.</li>
-            <li><b>Collaborative version control:</b> delivered changes through focused pull requests and maintained code through review feedback.</li>
+            <li><b>Design:</b> integrated calculator, recipe, runner, schema, and type abstractions.</li>
+            <li><b>Quality:</b> added pytest coverage, debugging, linting, and formatting.</li>
+            <li><b>Automation:</b> updated GitHub Actions CI and package configuration.</li>
+            <li><b>Collaboration:</b> delivered focused pull requests through maintainer review.</li>
           </ul>
         </section>
 
         <section id="industry">
           <h2>What this work translates to in industry</h2>
-          <p>The project combines model development with production-oriented scientific software. The most transferable themes are model observability, integration, reproducibility, and reliable evaluation.</p>
-          <ul>
-            <li><b>Model deployment:</b> connect trained models to established application interfaces and numerical solvers.</li>
-            <li><b>Derivative-aware ML:</b> use model gradients and higher derivatives as application outputs, not just training signals.</li>
-            <li><b>Automated validation:</b> test against unseen inputs and deliberately degraded edge cases.</li>
-            <li><b>Workflow reliability:</b> make data generation, inference, and optimization reproducible and parallelizable.</li>
-            <li><b>Scientific observability:</b> report convergence, iteration counts, and failure modes rather than only model accuracy.</li>
-          </ul>
+          <div class="chips"><span class="chip">Model deployment</span><span class="chip">Derivative-aware ML</span><span class="chip">Edge-case validation</span><span class="chip">Reproducible workflows</span><span class="chip">Scientific observability</span></div>
         </section>
 
         <section id="publication">
@@ -111,7 +91,7 @@
           <div class="publication">
             <h3><a href="https://www.nature.com/articles/s41467-024-52481-5" rel="noopener noreferrer">Analytical ab initio Hessian from a deep learning potential for transition state optimization</a></h3>
             <p class="title">Nature Communications 15, 8865, 2024</p>
-            <p>Trained a differentiable equivariant neural network on organic reactions, derived analytical Hessians, and used them to improve transition state optimization. The study tested 240 unseen reactions and showed 2–3× fewer optimization steps than quasi-Newton approaches.</p>
+            <p>240 unseen reactions; 2–3× fewer optimization steps than quasi-Newton methods.</p>
           </div>
         </section>
       </main>

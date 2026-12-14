@@ -26,7 +26,7 @@
     <header class="hero">
       <p class="kicker">PhD research · Computational chemistry</p>
       <h1>Making quantum chemistry calculations scale through graph theory</h1>
-      <p class="lede">My doctoral work developed adaptive, graph-based decompositions for electronic structure and quantum nuclear dynamics. The goal was to retain chemical accuracy while avoiding the exponential cost that limits full-system simulations.</p>
+      <p class="lede">Adaptive graph decompositions for accurate, scalable electronic structure and quantum nuclear dynamics.</p>
       <dl class="summary">
         <div><dt>Core challenge</dt><dd>Exponential scaling of quantum calculations</dd></div>
         <div><dt>Approach</dt><dd>Graph fragmentation + tensor networks</dd></div>
@@ -38,51 +38,38 @@
       <main>
         <section id="overview">
           <h2>Overview</h2>
-          <p>Accurate quantum chemistry is computationally demanding because interactions between electrons and nuclei grow rapidly with system size. My work addressed this bottleneck by identifying local interaction patterns, representing them as graphs, and composing many-body approximations from those patterns.</p>
-          <p>This approach is useful for both potential energy surfaces and quantum nuclear dynamics: it preserves the physical locality of a chemical system while creating a structure that can be parallelized, reused, and validated systematically.</p>
+          <p>Quantum chemistry scales rapidly with system size. I represented local chemical interactions as graphs and composed many-body approximations to preserve accuracy while reducing cost.</p>
         </section>
 
         <section id="fragmentation">
           <h2>Graph-theoretic molecular fragmentation</h2>
-          <p>I developed a fragmentation framework that represents a molecule or molecular cluster as nodes and edges. Nodes identify chemically meaningful regions, while edges encode the local interactions that must be treated together.</p>
-          <h3>How it worked</h3>
-          <ul>
-            <li>Coarse-grained the full system into local regions based on chemical connectivity.</li>
-            <li>Constructed graphs from defined interaction envelopes rather than relying on one fixed partition.</li>
-            <li>Combined many-body corrections through graph-theoretic methods to recover higher-level interactions.</li>
-            <li>Used a superposition of fragmentation topologies to make potential surface calculations less sensitive to a single arbitrary decomposition.</li>
-          </ul>
-          <p>The resulting methods support ONIOM-like embedding: a lower-cost calculation describes the full system, and targeted corrections recover higher-level electronic structure effects where they matter.</p>
+          <div class="compact-grid">
+            <div class="compact-card"><h3>1 · Partition</h3><p>Coarse-grain molecules by chemical connectivity.</p></div>
+            <div class="compact-card"><h3>2 · Graph</h3><p>Encode local interactions as nodes and edges.</p></div>
+            <div class="compact-card"><h3>3 · Correct</h3><p>Combine many-body corrections at higher theory levels.</p></div>
+            <div class="compact-card"><h3>4 · Superpose</h3><p>Use multiple fragmentation topologies for robustness.</p></div>
+          </div>
         </section>
 
         <section id="dynamics">
           <h2>Tensor networks for quantum nuclear dynamics</h2>
-          <p>For nuclear motion, the cost is especially severe because the wavefunction is represented on a multidimensional grid. I combined graph-theoretic fragmentation with tensor-network representations to reduce the effective dimensionality of these calculations.</p>
+          <p>Graph fragmentation + tensor networks reduced multidimensional wavefunction cost.</p>
           <div class="callout">
             <p><b>Measured reduction in exponential complexity:</b> 94% in two dimensions, 99.2% in three dimensions, and 99% in four dimensions, relative to the corresponding full representation.</p>
           </div>
-          <p>This work made it possible to calculate quantum nuclear dynamics for systems that would otherwise require prohibitively large wavefunction tensors.</p>
         </section>
 
         <section id="validation">
           <h2>Validation and scientific reliability</h2>
-          <p>Algorithmic speedups are only useful if they preserve the chemistry. I validated the approximations against established full-grid and post-Hartree–Fock results.</p>
-          <ul>
-            <li>Used only 1% of the full grid data in an unsupervised sampling study.</li>
-            <li>Recovered eigenstates within 1 kcal/mol of full-grid post-Hartree–Fock results.</li>
-            <li>Applied the methods across gas-phase dynamics, condensed-phase simulations, basis extrapolation, and potential energy surfaces.</li>
-          </ul>
+          <div class="compact-grid">
+            <div class="compact-card"><span class="metric">1%</span><p>of full grid data sampled.</p></div>
+            <div class="compact-card"><span class="metric">&lt;1 kcal/mol</span><p>agreement with full-grid post-Hartree–Fock results.</p></div>
+          </div>
         </section>
 
         <section id="industry">
           <h2>What this work translates to in industry</h2>
-          <p>The central engineering themes are directly relevant to scientific software teams: decomposing a large problem, designing reusable abstractions, testing numerical approximations, and communicating tradeoffs between accuracy and cost.</p>
-          <ul>
-            <li><b>Scalable algorithm design:</b> reduce problem dimensionality without discarding the physically important interactions.</li>
-            <li><b>Modular scientific software:</b> separate graph construction, many-body evaluation, and numerical solvers.</li>
-            <li><b>Benchmark-driven development:</b> compare approximate results against trusted references and report error bounds.</li>
-            <li><b>High-performance computing:</b> structure calculations for local evaluation and parallel execution.</li>
-          </ul>
+          <div class="chips"><span class="chip">Scalable algorithms</span><span class="chip">Modular software</span><span class="chip">Benchmark-driven development</span><span class="chip">Parallel computing</span></div>
         </section>
 
         <section id="publications">
